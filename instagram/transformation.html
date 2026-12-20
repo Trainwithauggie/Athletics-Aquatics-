@@ -59,22 +59,23 @@
     border:2px solid var(--line); border-radius:40px; font-size:28px; letter-spacing:.04em; color:var(--muted); }
 
   /* ---- cover: before | after ---- */
-  .cover{ justify-content:flex-end; padding-bottom:140px; }
-  .cover h1{ font-size:96px; margin-bottom:18px !important; }
-  .split{ position:absolute !important; z-index:0 !important; inset:0 0 auto; height:985px; display:flex; gap:6px; }
+  .cover{ justify-content:flex-end; padding-bottom:112px; }
+  .cover h1{ font-size:70px; margin-bottom:10px !important; }
+  .cover .sub{ font-size:29px; }
+  .split{ position:absolute !important; z-index:0 !important; inset:0 0 auto; height:1100px; display:flex; gap:6px; }
   .split figure{ flex:1; margin:0; position:relative; overflow:hidden; }
   .split img{ width:100%; height:100%; object-fit:cover; object-position:var(--pos,50% 40%); display:block; }
   .split figcaption{ position:absolute; top:100px; left:40px; font:600 26px 'Work Sans',sans-serif; letter-spacing:.2em;
     text-transform:uppercase; padding:10px 20px; border-radius:30px; }
   .split figure:first-child figcaption{ z-index:2; background:rgba(0,0,0,.6); color:var(--ink); border:2px solid var(--line); }
   .split figure:last-child figcaption{ background:var(--sage); color:#08100f; }
-  .split::after{ content:""; position:absolute; inset:auto 0 0; height:16%;
+  .split::after{ content:""; position:absolute; inset:auto 0 0; height:9%;
     background:linear-gradient(transparent, #000); }
-  .bf{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:90px 40px 34px;
+  .bf{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:70px 36px 22px;
     background:linear-gradient(transparent, rgba(0,0,0,.85) 55%); display:flex; align-items:baseline; gap:14px; }
-  .bf b{ font:600 92px/1 'Fraunces',serif; color:var(--ink); }
+  .bf b{ font:600 66px/1 'Fraunces',serif; color:var(--ink); }
   .bf.after b{ color:var(--pale-yellow); }
-  .bf span{ font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .bf span{ font-size:22px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
   .split::before{ content:""; position:absolute; z-index:1; inset:0 0 auto; height:240px; background:linear-gradient(rgba(0,0,0,.85), transparent); }
   .cover h1{ margin-bottom:26px; }
 
