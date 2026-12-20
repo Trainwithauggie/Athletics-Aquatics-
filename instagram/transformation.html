@@ -59,17 +59,23 @@
     border:2px solid var(--line); border-radius:40px; font-size:28px; letter-spacing:.04em; color:var(--muted); }
 
   /* ---- cover: before | after ---- */
-  .cover{ justify-content:flex-end; padding-bottom:170px; }
-  .split{ position:absolute !important; z-index:0 !important; inset:0 0 auto; height:940px; display:flex; gap:6px; }
+  .cover{ justify-content:flex-end; padding-bottom:140px; }
+  .cover h1{ font-size:96px; margin-bottom:18px !important; }
+  .split{ position:absolute !important; z-index:0 !important; inset:0 0 auto; height:985px; display:flex; gap:6px; }
   .split figure{ flex:1; margin:0; position:relative; overflow:hidden; }
   .split img{ width:100%; height:100%; object-fit:cover; object-position:var(--pos,50% 40%); display:block; }
   .split figcaption{ position:absolute; top:100px; left:40px; font:600 26px 'Work Sans',sans-serif; letter-spacing:.2em;
     text-transform:uppercase; padding:10px 20px; border-radius:30px; }
-  .split figure:first-child figcaption{ background:rgba(0,0,0,.6); color:var(--ink); border:2px solid var(--line); }
+  .split figure:first-child figcaption{ z-index:2; background:rgba(0,0,0,.6); color:var(--ink); border:2px solid var(--line); }
   .split figure:last-child figcaption{ background:var(--sage); color:#08100f; }
-  .split::after{ content:""; position:absolute; inset:auto 0 0; height:55%;
-    background:linear-gradient(transparent, rgba(0,0,0,.8) 50%, #000); }
-  .split::before{ content:""; position:absolute; z-index:1; inset:0 0 auto; height:170px; background:linear-gradient(rgba(0,0,0,.6), transparent); }
+  .split::after{ content:""; position:absolute; inset:auto 0 0; height:16%;
+    background:linear-gradient(transparent, #000); }
+  .bf{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:90px 40px 34px;
+    background:linear-gradient(transparent, rgba(0,0,0,.85) 55%); display:flex; align-items:baseline; gap:14px; }
+  .bf b{ font:600 92px/1 'Fraunces',serif; color:var(--ink); }
+  .bf.after b{ color:var(--pale-yellow); }
+  .bf span{ font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .split::before{ content:""; position:absolute; z-index:1; inset:0 0 auto; height:240px; background:linear-gradient(rgba(0,0,0,.85), transparent); }
   .cover h1{ margin-bottom:26px; }
 
   /* ---- stat (calorie deficit) ---- */
@@ -124,12 +130,15 @@
   .list.skip li::before{ border-color:var(--red);
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23d97a6c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/70% no-repeat; }
   .skip h2 em{ color:#e8a296; }
-  .drinks{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:56px; }
+  .drinks{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .drinks span{ padding:44px 36px !important; font-size:44px !important; }
   .drinks span{ border:2px solid var(--line); padding:26px 30px; font:600 38px 'Fraunces',serif; display:flex; align-items:center; gap:18px; }
   .drinks span::before{ content:""; width:16px; height:16px; border-radius:50%; background:var(--sage); flex:none; }
   .callout{ border-left:4px solid var(--gold); padding-left:32px; }
   .callout p{ font-size:38px; }
   .callout p b{ color:var(--pale-yellow); }
+  .callout.tight{ margin-top:40px; } .callout.tight p{ font-size:32px; }
+  .list.meals h2{ margin-bottom:40px; } .list.meals ul{ gap:20px; margin-bottom:36px; } .list.meals li{ font-size:36px; }
 
   /* ---- closing ---- */
   .closing{ justify-content:flex-end; padding-bottom:200px;
@@ -152,12 +161,14 @@
   <!-- 1 · COVER -->
   <section class="slide cover">
     <div class="split">
-      <figure><img src="assets/transformation/before.jpg" style="--pos:50% 45%" alt=""><figcaption contenteditable>Before</figcaption></figure>
-      <figure><img src="assets/transformation/after.jpg" style="--pos:50% 40%" alt=""><figcaption contenteditable>After</figcaption></figure>
+      <figure><img src="assets/transformation/before-torso.jpg" style="--pos:45% 60%" alt=""><figcaption contenteditable>Before</figcaption>
+        <div class="bf"><b contenteditable>18.4%</b><span>body fat</span></div></figure>
+      <figure><img src="assets/transformation/after-torso.jpg" style="--pos:58% 50%" alt=""><figcaption contenteditable>After</figcaption>
+        <div class="bf after"><b contenteditable>9.5%</b><span>body fat</span></div></figure>
     </div>
-    <div class="top"><span class="tag" contenteditable>Fat loss · What I did</span><span class="count"></span></div>
-    <h1 contenteditable>No magic. <em>Just this.</em></h1>
-    <p class="sub" contenteditable>Exactly what I ate and did every week to go from left to right.</p>
+    <div class="top"><span class="tag" contenteditable>60 days · Fat loss</span><span class="count"></span></div>
+    <h1 contenteditable>60 days. <em>No magic.</em></h1>
+    <p class="sub" contenteditable>Exactly what I ate and did. All of it.</p>
   </section>
 
   <!-- 2 · CALORIES -->
@@ -217,7 +228,7 @@
   </section>
 
   <!-- 5 · 80% MEALS -->
-  <section class="slide list" style="--photo:url(assets/food/cereal.jpg)">
+  <section class="slide list meals" style="--photo:url(assets/food/cereal.jpg)">
     <div class="top"><span class="tag" contenteditable>Step 4 · 80% of the time</span><span class="count"></span></div>
     <h2 contenteditable>What I ate <em>most days.</em></h2>
     <h3 contenteditable>Breakfast &amp; snacks</h3>
@@ -232,6 +243,9 @@
       <li><span><b>Subway</b> Roasted Chicken Breast sandwich</span></li>
     </ul>
     <p class="sub" contenteditable>Always: no extra oil, no extra sauce.</p>
+    <div class="callout tight">
+      <p contenteditable><b>Why this works:</b> no-hassle food that's easy to find anywhere. That's what makes it sustainable.</p>
+    </div>
   </section>
 
   <!-- 6 · DRINKS + WHY -->
@@ -243,9 +257,6 @@
       <span contenteditable>100Plus Zero</span>
       <span contenteditable>Plain water</span>
       <span contenteditable>Coconut water</span>
-    </div>
-    <div class="callout">
-      <p contenteditable><b>Why this works:</b> no-hassle food that's easy to find anywhere. That's what makes it sustainable.</p>
     </div>
   </section>
 
@@ -261,18 +272,7 @@
     </ul>
   </section>
 
-  <!-- 8 · WON'T TOUCH -->
-  <section class="slide list skip" style="--photo:url(assets/food/fried.jpg)">
-    <div class="top"><span class="tag" contenteditable>During a deficit</span><span class="count"></span></div>
-    <h2 contenteditable>Love these. <em>Won't touch them.</em></h2>
-    <ul contenteditable>
-      <li><span><b>Bak chor mee</b><span class="note">The protein can't justify it. Mostly carbs with heavy oil and sauces.</span></span></li>
-      <li><span><b>Char kway teow / Hokkien mee</b><span class="note">The protein can't justify it. Heavy stir-fry, too much fat.</span></span></li>
-      <li><span><b>Durian</b><span class="note">Once I start, I can't stop.</span></span></li>
-    </ul>
-  </section>
-
-  <!-- 9 · RECAP (save slide) -->
+  <!-- 8 · RECAP (save slide) -->
   <section class="slide list">
     <div class="top"><span class="tag" contenteditable>Save this</span><span class="count"></span></div>
     <h2 contenteditable>The whole plan, <em>on one slide.</em></h2>
@@ -285,7 +285,7 @@
     </ul>
   </section>
 
-  <!-- 10 · CLOSING -->
+  <!-- 9 · CLOSING -->
   <section class="slide closing" style="--photo:url(assets/transformation/after.jpg)">
     <div class="top"><span class="tag" contenteditable>The secret?</span><span class="count"></span></div>
     <h1 contenteditable>Simple. Sustainable. <em>Repeated.</em></h1>
