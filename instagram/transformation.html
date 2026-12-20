@@ -35,7 +35,7 @@
 
   /* ---------- slide 1080 × 1350 ---------- */
   .slide{ position:relative; width:1080px; height:1350px; overflow:hidden;
-    background:var(--shade), var(--photo, none) center/cover no-repeat, var(--bg);
+    background:var(--shade), var(--photo, none) var(--ppos, center)/cover no-repeat, var(--bg);
     --shade:linear-gradient(rgba(0,0,0,.84), rgba(0,0,0,.9));
     display:flex; flex-direction:column; justify-content:center; padding:150px 96px 170px; }
   .slide::before{ content:""; position:absolute; z-index:3; left:0; right:0; top:0; height:10px;
@@ -146,6 +146,13 @@
     background-position:center, 50% 20%, center; }
   .closing h1{ font-size:104px; margin-bottom:30px; }
   .closing .handle{ margin-top:44px; font:600 34px 'Work Sans',sans-serif; color:var(--gold); }
+
+  /* lighter overlay where a training photo sits behind the slide */
+  .photo-bg{ --shade:linear-gradient(rgba(0,0,0,.62) 0%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.82) 100%); }
+  .photo-bg .kcal div, .photo-bg .day:not(.lift), .photo-bg .daily div, .photo-bg .drinks span{ background-color:rgba(0,0,0,.55); }
+  .photo-bg .kcal div.eat{ background-color:rgba(20,32,18,.75); }
+  .photo-bg .day.run{ background-color:rgba(40,30,8,.75); }
+  .photo-bg p, .photo-bg .legend, .photo-bg .note, .photo-bg li{ text-shadow:0 1px 10px rgba(0,0,0,.9); }
 </style>
 </head>
 <body>
@@ -172,7 +179,7 @@
   </section>
 
   <!-- 2 · CALORIES -->
-  <section class="slide">
+  <section class="slide photo-bg" style="--photo:url(assets/transformation/outdoor.jpg); --ppos:50% 40%">
     <div class="top"><span class="tag" contenteditable>Step 1 · The calories</span><span class="count"></span></div>
     <h2 contenteditable>A <em>slight</em> calorie deficit.</h2>
     <div class="kcal">
@@ -184,7 +191,7 @@
   </section>
 
   <!-- 3 · MACROS -->
-  <section class="slide">
+  <section class="slide photo-bg" style="--photo:url(assets/transformation/rings.jpg); --ppos:50% 30%">
     <div class="top"><span class="tag" contenteditable>Step 2 · The macros</span><span class="count"></span></div>
     <h2 contenteditable>How I split <em>2,000 kcal.</em></h2>
     <div class="macros">
@@ -208,7 +215,7 @@
   </section>
 
   <!-- 4 · WEEK -->
-  <section class="slide">
+  <section class="slide photo-bg" style="--photo:url(assets/transformation/shoes.jpg); --ppos:50% 75%">
     <div class="top"><span class="tag" contenteditable>Step 3 · The week</span><span class="count"></span></div>
     <h2 contenteditable>What I did <em>every week.</em></h2>
     <div class="week">
@@ -249,7 +256,7 @@
   </section>
 
   <!-- 6 · DRINKS + WHY -->
-  <section class="slide">
+  <section class="slide photo-bg" style="--photo:url(assets/transformation/outdoor.jpg); --ppos:50% 40%">
     <div class="top"><span class="tag" contenteditable>Step 4 · 80% of the time</span><span class="count"></span></div>
     <h2 contenteditable>What I <em>drank.</em></h2>
     <div class="drinks">
@@ -273,7 +280,7 @@
   </section>
 
   <!-- 8 · RECAP (save slide) -->
-  <section class="slide list">
+  <section class="slide list photo-bg" style="--photo:url(assets/transformation/rings.jpg); --ppos:50% 30%">
     <div class="top"><span class="tag" contenteditable>Save this</span><span class="count"></span></div>
     <h2 contenteditable>The whole plan, <em>on one slide.</em></h2>
     <ul contenteditable>
